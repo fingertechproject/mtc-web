@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtra Tube Corporation — Pipes, Valves, MS Plates &amp; Structural Materials</title>
+  <meta name="description" content="Maharashtra Tube Corporation (Est. 2005) — Leading supplier of MS Pipes, MS Plates &amp; Coils, Structural Materials, and Industrial Valves in Thane, Maharashtra." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" onclick="navigate('home'); return false;">
+        <img src="assets/images/mtc-logo.svg" alt="Maharashtra Tube Corporation" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <div class="nav-item">
+          <a href="#home" class="nav-link" data-nav="home" onclick="navigate('home'); return false;">Home</a>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-link" data-nav="about" onclick="navigate('about')">
+            About <span class="nav-caret">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#about/who-we-are" class="dropdown-link" onclick="navigate('about','who-we-are'); return false;">Who We Are?</a>
+            <a href="#about/mission" class="dropdown-link" onclick="navigate('about','mission'); return false;">Mission</a>
+            <a href="#about/vision" class="dropdown-link" onclick="navigate('about','vision'); return false;">Vision</a>
+            <a href="#about/quality" class="dropdown-link" onclick="navigate('about','quality'); return false;">Quality</a>
+            <a href="#about/global-vision" class="dropdown-link" onclick="navigate('about','global-vision'); return false;">Global Vision</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-link" data-nav="products" onclick="navigate('products')">
+            Products <span class="nav-caret">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#products" class="dropdown-link" onclick="navigate('products'); return false;"><strong>All Categories</strong></a>
+            <a href="#category/ms-pipes" class="dropdown-link" onclick="navigate('category','ms-pipes'); return false;">MS Pipes (10)</a>
+            <a href="#category/ms-plates-and-coils" class="dropdown-link" onclick="navigate('category','ms-plates-and-coils'); return false;">MS Plates &amp; Coils (5)</a>
+            <a href="#category/valves" class="dropdown-link" onclick="navigate('category','valves'); return false;">Valves (11)</a>
+            <a href="#category/structural-materials" class="dropdown-link" onclick="navigate('category','structural-materials'); return false;">Structural Materials (6)</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#contact" class="nav-link" data-nav="contact" onclick="navigate('contact'); return false;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="brochure.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Brochure</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic App Root -->
+  <main id="appRoot"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Copyright &copy; 2026 Maharashtra Tube Corporation</div>
+      <div class="footer-meta">GSTIN: 27AAJPF0239K1ZR &nbsp;|&nbsp; Udyam: UDYAM-MH-33-0000805</div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Call & WhatsApp Buttons -->
+  <div class="floating-contact" aria-label="Quick contact">
+    <a href="tel:+919324246319" class="fab-btn fab-call" title="Call +91 9324246319" aria-label="Call Maharashtra Tube Corporation">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/919324246319?text=Hello%20Maharashtra%20Tube%20Corporation%2C%20I%20would%20like%20to%20enquire%20about%20your%20products." target="_blank" rel="noopener" class="fab-btn fab-wa" title="WhatsApp +91 9324246319" aria-label="Chat on WhatsApp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 01-1.51-5.26C2.19 6.46 6.62 2.02 12.07 2.02c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

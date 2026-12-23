@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <g transform="translate(4, 3)">
+    <polygon points="28,2 53,16 28,30 3,16" fill="#0B6FD1"/>
+    <polygon points="3,16 28,30 28,56 3,42" fill="#F2C200"/>
+    <polygon points="53,16 28,30 28,56 53,42" fill="#0759A8"/>
+    <text x="28" y="21" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF" text-anchor="middle">T</text>
+    <text x="15.5" y="40" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="#FFFFFF" text-anchor="middle" transform="skewY(28) translate(0 -7.5)">M</text>
+    <text x="40.5" y="40" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="#FFD52E" text-anchor="middle" transform="skewY(-28) translate(0 22.5)">C</text>
+  </g>
+</svg>

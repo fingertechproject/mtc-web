@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtra Tube Corporation — Product Brochure</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; margin: 0; background: #F1F5F9; }
+    .toolbar { position: sticky; top: 0; background: #0B6FD1; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .toolbar button, .toolbar a { background: #fff; color: #0B6FD1; border: none; padding: 9px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14px; }
+    .sheet { max-width: 900px; margin: 24px auto; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0B6FD1; padding-bottom: 18px; margin-bottom: 24px; }
+    .head img { height: 54px; }
+    .meta { text-align: right; font-size: 12px; color: #334155; line-height: 1.5; }
+    h2 { color: #0B6FD1; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-top: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .item { display: flex; gap: 12px; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px; align-items: center; break-inside: avoid; }
+    .item img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .item h4 { margin: 0 0 4px; font-size: 14px; }
+    .item p { margin: 0; font-size: 11px; color: #475569; line-height: 1.4; }
+    .foot { margin-top: 30px; padding-top: 16px; border-top: 2px solid #E2E8F0; font-size: 12px; color: #334155; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media print { .toolbar { display: none; } body { background: #fff; } .sheet { box-shadow: none; margin: 0; max-width: none; padding: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>Maharashtra Tube Corporation — Official Product Brochure</strong>
+    <div style="display:flex;gap:10px;">
+      <button onclick="window.print()">Print / Save as PDF</button>
+      <a href="index.html">Back to Website</a>
+    </div>
+  </div>
+  <div class="sheet" id="brochureSheet"></div>
+  <script src="js/products.js"></script>
+  <script>
+    const html = `
+      <div class="head">
+        <img src="assets/images/mtc-logo.svg" alt="MTC" />
+        <div class="meta">
+          <strong>Est. ${MTC_COMPANY.founded}</strong> &bull; GSTIN: ${MTC_COMPANY.gstin}<br>
+          Udyam: ${MTC_COMPANY.udyam}<br>
+          Phone: ${MTC_COMPANY.phonePrimary} | Email: ${MTC_COMPANY.email}
+        </div>
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:#334155;">
+        <strong>Maharashtra Tube Corporation</strong> was founded in 2005 by Qamruddin Faizi and is led today by Proprietor Arif Faizi with strategic support from Jabir Faizi. We specialize in industrial MS Pipes, MS Plates &amp; Coils, Structural Materials, and Valves serving Oil &amp; Gas, Water Pipelines, Chemical, Power, Automobile, Paper &amp; Pulp, and Aeronautical sectors.
+      </p>
+      ${MTC_CATEGORIES.map(c => `
+        <h2>${c.name} (${MTC_PRODUCTS.filter(p => p.categoryId === c.id).length})</h2>
+        <div class="grid">
+          ${MTC_PRODUCTS.filter(p => p.categoryId === c.id).map(p => `
+            <div class="item">
+              <img src="${p.image}" alt="${p.name}" />
+              <div>
+                <h4>${p.name}</h4>
+                <p><strong>Grades:</strong> ${p.grades.map(g => g.standard).join(", ")}<br>
+                <strong>Range:</strong> ${p.sizes[0].value}</p>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+      <div class="foot">
+        <div>
+          <strong>Office Address:</strong> ${MTC_COMPANY.officeAddress}<br><br>
+          <strong>Regd. Office:</strong> ${MTC_COMPANY.regdAddress}
+        </div>
+        <div>
+          <strong>Godown Address:</strong> ${MTC_COMPANY.godownAddress}<br>
+          <strong>Godown Phone:</strong> ${MTC_COMPANY.phoneGodown}<br><br>
+          <strong>WhatsApp / Sales:</strong> ${MTC_COMPANY.phonePrimary} &bull; ${MTC_COMPANY.email}
+        </div>
+      </div>
+    `;
+    document.getElementById("brochureSheet").innerHTML = html;
+  </script>
+</body>
+</html>
