@@ -4,19 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maharashtra Tube Corporation — Pipes, Valves, MS Plates &amp; Structural Materials</title>
-  <meta name="description" content="Maharashtra Tube Corporation (Est. 2005) — Leading supplier of MS Pipes, MS Plates &amp; Coils, Structural Materials, and Industrial Valves in Thane, Maharashtra." />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <meta name="description" content="Maharashtra Tube Corporation (Since 2005) — Trusted supplier of MS Pipes, MS Plates &amp; Coils, Structural Materials, and Industrial Valves. Explore our catalog, steel weight calculator, and Mr. Arif Faizi's Journey (2005–2026)." />
+  <link rel="icon" type="image/png" href="assets/images/mtc-cube-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Sticky Header -->
-  <header class="site-header">
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Animated MTC Logo Preloader (Initial Load + Every Page Switch) -->
+  <div class="page-loader" id="pageLoader" role="status" aria-label="Loading Maharashtra Tube Corporation">
+    <div class="loader-card">
+      <div class="loader-mark-wrap">
+        <span class="loader-ring"></span>
+        <span class="loader-ring loader-ring-inner"></span>
+        <img src="assets/images/mtc-cube-mark.png" alt="" class="loader-cube" />
+      </div>
+      <img src="assets/images/mtc-logo-hq.png" alt="Maharashtra Tube Corporation — Since 2005" class="loader-full-logo" />
+      <div class="loader-track"><span class="loader-bar"></span></div>
+      <p class="loader-caption">Engineering Trust &bull; Since 2005</p>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#home" class="brand-link" onclick="navigate('home'); return false;">
-        <img src="assets/images/mtc-logo.svg" alt="Maharashtra Tube Corporation" class="brand-logo" />
+        <img src="assets/images/mtc-logo-hq.png" alt="Maharashtra Tube Corporation — Since 2005" class="brand-logo" />
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -36,11 +53,16 @@
           </div>
         </div>
         <div class="nav-item">
+          <a href="#journey" class="nav-link nav-link-journey" data-nav="journey" onclick="navigate('journey'); return false;">
+            My Journey
+          </a>
+        </div>
+        <div class="nav-item">
           <button type="button" class="nav-link" data-nav="products" onclick="navigate('products')">
             Products <span class="nav-caret">▾</span>
           </button>
           <div class="dropdown-menu">
-            <a href="#products" class="dropdown-link" onclick="navigate('products'); return false;"><strong>All Categories</strong></a>
+            <a href="#products" class="dropdown-link" onclick="navigate('products'); return false;"><strong>All Categories (32)</strong></a>
             <a href="#category/ms-pipes" class="dropdown-link" onclick="navigate('category','ms-pipes'); return false;">MS Pipes (10)</a>
             <a href="#category/ms-plates-and-coils" class="dropdown-link" onclick="navigate('category','ms-plates-and-coils'); return false;">MS Plates &amp; Coils (5)</a>
             <a href="#category/valves" class="dropdown-link" onclick="navigate('category','valves'); return false;">Valves (11)</a>
@@ -48,12 +70,19 @@
           </div>
         </div>
         <div class="nav-item">
+          <a href="#calculator" class="nav-link" data-nav="calculator" onclick="navigate('calculator'); return false;">Calculator</a>
+        </div>
+        <div class="nav-item">
           <a href="#contact" class="nav-link" data-nav="contact" onclick="navigate('contact'); return false;">Contact</a>
         </div>
       </nav>
 
       <div class="header-actions">
-        <a href="brochure.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Brochure</a>
+        <button type="button" class="cart-pill" id="quoteCartBtn" onclick="openQuoteDrawer()" aria-label="Open Quote Basket">
+          <span>RFQ List</span>
+          <span class="cart-badge" id="quoteCartCount">0</span>
+        </button>
+        <a href="brochure.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-brochure">Brochure</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
       </div>
     </div>
@@ -62,29 +91,85 @@
   <!-- Dynamic App Root -->
   <main id="appRoot"></main>
 
-  <!-- Footer -->
+  <!-- Slide-over RFQ Quote Basket Drawer -->
+  <div class="drawer-backdrop" id="quoteBackdrop" onclick="closeQuoteDrawer()"></div>
+  <aside class="quote-drawer" id="quoteDrawer" aria-label="RFQ Quote Basket">
+    <div class="drawer-header">
+      <div>
+        <h3>Your Quote List (RFQ)</h3>
+        <p>Combine multiple items &amp; request one unified quote.</p>
+      </div>
+      <button type="button" class="drawer-close" onclick="closeQuoteDrawer()" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="quoteDrawerBody"></div>
+    <div class="drawer-footer" id="quoteDrawerFooter"></div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <!-- Rich Corporate Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>Copyright &copy; 2026 Maharashtra Tube Corporation</div>
-      <div class="footer-meta">GSTIN: 27AAJPF0239K1ZR &nbsp;|&nbsp; Udyam: UDYAM-MH-33-0000805</div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-chip">
+          <img src="assets/images/mtc-logo-hq.png" alt="Maharashtra Tube Corporation" />
+        </div>
+        <p>Founded in 2005 by Qamruddin Faizi and led today by Proprietor Arif Faizi. Delivering certified pipes, plates, structural steel, and industrial valves across India.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#home" onclick="navigate('home'); return false;">Home</a></li>
+          <li><a href="#about" onclick="navigate('about'); return false;">About Us</a></li>
+          <li><a href="#journey" onclick="navigate('journey'); return false;">My Journey (2005–2026)</a></li>
+          <li><a href="#calculator" onclick="navigate('calculator'); return false;">Steel Weight Calculator</a></li>
+          <li><a href="brochure.html" target="_blank" rel="noopener">Download Brochure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul class="footer-links">
+          <li><a href="#category/ms-pipes" onclick="navigate('category','ms-pipes'); return false;">MS Pipes (10)</a></li>
+          <li><a href="#category/ms-plates-and-coils" onclick="navigate('category','ms-plates-and-coils'); return false;">MS Plates &amp; Coils (5)</a></li>
+          <li><a href="#category/structural-materials" onclick="navigate('category','structural-materials'); return false;">Structural Materials (6)</a></li>
+          <li><a href="#category/valves" onclick="navigate('category','valves'); return false;">Valves (11)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+919324246319">+91 9324246319</a></li>
+          <li><a href="tel:+919892446319">+91 989 244 6319 (Godown)</a></li>
+          <li><a href="mailto:mahatubecorp@gmail.com">mahatubecorp@gmail.com</a></li>
+          <li>Kausa, Thane – 400612, Maharashtra</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>Copyright &copy; 2026 Maharashtra Tube Corporation</div>
+        <div class="footer-meta">GSTIN: 27AAJPF0239K1ZR &nbsp;|&nbsp; Udyam: UDYAM-MH-33-0000805</div>
+      </div>
     </div>
   </footer>
 
   <!-- Floating Quick Call & WhatsApp Buttons -->
   <div class="floating-contact" aria-label="Quick contact">
     <a href="tel:+919324246319" class="fab-btn fab-call" title="Call +91 9324246319" aria-label="Call Maharashtra Tube Corporation">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/>
       </svg>
     </a>
     <a href="https://wa.me/919324246319?text=Hello%20Maharashtra%20Tube%20Corporation%2C%20I%20would%20like%20to%20enquire%20about%20your%20products." target="_blank" rel="noopener" class="fab-btn fab-wa" title="WhatsApp +91 9324246319" aria-label="Chat on WhatsApp">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 01-1.51-5.26C2.19 6.46 6.62 2.02 12.07 2.02c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
       </svg>
     </a>
   </div>
 
   <script src="js/products.js"></script>
+  <script src="js/journey.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

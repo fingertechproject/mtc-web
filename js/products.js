@@ -60,28 +60,31 @@ const MTC_CATEGORIES = [
 
 const MTC_HERO_SLIDES = [
   {
+    eyebrow: "Est. 2005 • Thane, Maharashtra",
     title: "Exact and Trusted MS Plates",
     subtitle: "Our MS plates are crafted to meet the highest standards of precision and quality. Perfect for your structural and manufacturing projects where performance matters.",
     ctaText: "Discover Products",
     action: "category",
     target: "ms-plates-and-coils",
-    image: "assets/images/prod_mild_steel_plates.jpg"
+    image: "assets/images/hero_plates_hq.jpg"
   },
   {
+    eyebrow: "Trusted Industrial Stockist • Pan-India Supply",
     title: "We Make Your Business Better Than Others",
     subtitle: "Since 2005, we've been delivering top-quality pipes, combining innovation and reliability to meet your toughest demands.",
-    ctaText: "Know More",
-    action: "page",
-    target: "about",
-    image: "assets/images/prod_black_pipes.jpg"
+    ctaText: "Explore Our Journey",
+    action: "journey",
+    target: "",
+    image: "assets/images/hero_pipes_hq.jpg"
   },
   {
+    eyebrow: "Flow Control & Heavy Piping Solutions",
     title: "Valves You Can Count On",
     subtitle: "Choose from our range of reliable valves, engineered for accurate control and robust performance in any application. Trust us for dependable solutions that work.",
-    ctaText: "Discover Products",
+    ctaText: "Discover Valves",
     action: "category",
     target: "valves",
-    image: "assets/images/cat_valves.jpg"
+    image: "assets/images/hero_valves_hq.jpg"
   }
 ];
 
