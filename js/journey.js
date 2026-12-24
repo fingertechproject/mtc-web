@@ -6,7 +6,7 @@ const MTC_JOURNEY = {
   subtitle: "From Learning to Leadership | 2005–2026",
   leader: "Mr. Arif Faizi",
   role: "Proprietor – Maharashtra Tube Corporation",
-  portrait: "assets/images/arif_faizi_portrait.png",
+  portrait: "assets/images/team_arif_faizi.jpg",
   openingQuote:
     "Every successful journey begins with a dream. Mine began in 2005 with a simple thought: “I want to learn something, I want to do something worthwhile, and I want to build an identity of my own.” I started with a willingness to learn, a passion for business and the determination to build something of my own. I did not have all the answers, but I had the courage to learn, work hard and move forward.",
   earlyIntro:

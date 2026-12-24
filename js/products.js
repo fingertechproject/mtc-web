@@ -841,3 +841,87 @@ const MTC_PRODUCTS = [
 function mtcWhatsappUrl(message) {
   return `https://wa.me/${MTC_COMPANY.phonePrimaryRaw}?text=${encodeURIComponent(message)}`;
 }
+
+/* ---------- Leadership & Core Team (About Page Flip Cards) ---------- */
+const MTC_TEAM = [
+  {
+    id: "qamruddin-faizi",
+    row: 1,
+    name: "Mr. Qamruddin Faizi",
+    designation: "Founder & Chairman",
+    subline: "Since 2005",
+    image: "assets/images/team_qamruddin_faizi.jpg",
+    photoBg: "#D1D5DB",
+    summary: "Visionary founder who established Maharashtra Tube Corporation in 2005, laying the foundation of trust, quality, and long-term industrial partnerships.",
+    responsibilities: [
+      "Long-term strategic vision and core values of the organisation",
+      "Guiding leadership on ethics, integrity, and customer trust",
+      "Mentoring business continuity and multi-generational growth",
+      "Advising on major industrial milestones and reputation"
+    ]
+  },
+  {
+    id: "arif-faizi",
+    row: 1,
+    name: "Mr. Arif Faizi",
+    designation: "Proprietor & CEO",
+    subline: "Executive Leadership",
+    image: "assets/images/team_arif_faizi.jpg",
+    photoBg: "#FFFFFF",
+    summary: "Hands-on proprietor and CEO steering Maharashtra Tube Corporation from regional trading to nationwide supply and upcoming global expansion.",
+    responsibilities: [
+      "Overall business leadership, growth strategy, and decision-making",
+      "Key client relationships across Oil & Gas, Water, and Infrastructure",
+      "Commercial discipline, supplier alliances, and quality benchmarks",
+      "Leading future initiatives: Surat Plant & Middle East expansion"
+    ]
+  },
+  {
+    id: "jabir-faizi",
+    row: 2,
+    name: "Mr. Jabir Faizi",
+    designation: "Business Development Executive",
+    subline: "Growth & Outreach",
+    image: "assets/images/team_jabir_faizi.jpg",
+    photoBg: "#FFFFFF",
+    summary: "Drives market expansion, new client acquisition, and strategic outreach across industrial and infrastructure sectors nationwide.",
+    responsibilities: [
+      "Identifying new B2B clients, tenders, and project opportunities",
+      "Coordinating custom quotations and rapid client follow-ups",
+      "Building strong pipelines across regional and pan-India markets",
+      "Strengthening digital visibility and customer communication"
+    ]
+  },
+  {
+    id: "khalid-khan",
+    row: 2,
+    name: "Mr. Khalid Khan",
+    designation: "Business Associate",
+    subline: "Operations & Client Support",
+    image: "assets/images/team_khalid_khan.jpg",
+    photoBg: "#FFFFFF",
+    summary: "Supports day-to-day commercial coordination, vendor liaison, and seamless execution of customer orders from enquiry to dispatch.",
+    responsibilities: [
+      "Assisting in order coordination, sourcing, and dispatch follow-up",
+      "Maintaining smooth communication with suppliers and clients",
+      "Supporting documentation, quotation prep, and market research",
+      "Ensuring timely, reliable service for recurring accounts"
+    ]
+  },
+  {
+    id: "abdul-halim",
+    row: 2,
+    name: "Mr. Abdul Halim Siddique",
+    designation: "Chartered Accountant (ACA)",
+    subline: "B.Com. | ICAI Membership No.: 149412",
+    image: "assets/images/team_abdul_halim.jpg",
+    photoBg: "#FFFFFF",
+    summary: "Dedicated Chartered Accountant advising Maharashtra Tube Corporation on financial governance, taxation, statutory compliance, and sustainable fiscal growth.",
+    responsibilities: [
+      "Financial planning, budgeting, and fiscal discipline advisory",
+      "GST, direct taxation, and statutory regulatory compliance",
+      "Audit oversight, reporting accuracy, and internal controls",
+      "Strategic financial structuring for expansion initiatives"
+    ]
+  }
+];

@@ -730,9 +730,9 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .portrait-frame {
-  width: 176px;
-  padding: 8px;
-  border-radius: 20px;
+  width: 224px;
+  padding: 10px;
+  border-radius: 22px;
   background: linear-gradient(145deg, rgba(242, 194, 0, 0.85), rgba(11, 111, 209, 0.65));
   box-shadow: var(--shadow-lg);
 }
@@ -1088,10 +1088,10 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .journey-portrait-card {
-  width: 204px;
+  width: 280px;
   max-width: 100%;
-  padding: 10px;
-  border-radius: 24px;
+  padding: 12px;
+  border-radius: 26px;
   background: linear-gradient(150deg, #F2C200 0%, #FFFFFF 50%, #0B6FD1 100%);
   box-shadow: var(--shadow-lg);
 }
@@ -1855,8 +1855,212 @@ button, input, select, textarea { font-family: inherit; }
 
 .footer-meta { color: rgba(255, 255, 255, 0.72); font-size: 0.82rem; }
 
+/* ---------- Leadership Team 3D Flip Cards (About Page) ---------- */
+.team-section {
+  background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.team-row {
+  display: grid;
+  gap: 30px;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.team-row.leaders {
+  grid-template-columns: repeat(2, minmax(280px, 340px));
+}
+
+.team-row.members {
+  grid-template-columns: repeat(3, minmax(260px, 320px));
+  margin-bottom: 0;
+}
+
+.team-flip {
+  perspective: 1200px;
+  height: 492px;
+  cursor: pointer;
+  outline: none;
+}
+
+.team-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-flip.flipped .team-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.team-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.team-front {
+  background: #FFFFFF;
+  border: 2px solid transparent;
+  background-image: linear-gradient(#FFFFFF, #FFFFFF), linear-gradient(145deg, #0B6FD1 0%, #F2C200 55%, #07172C 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.team-flip:hover:not(.flipped) .team-front {
+  box-shadow: var(--shadow-lg);
+}
+
+.team-photo-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+  border-bottom: 3px solid var(--brand-yellow);
+}
+
+.team-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.45s ease;
+}
+
+.team-flip:hover:not(.flipped) .team-photo-box img {
+  transform: scale(1.04);
+}
+
+.team-tap-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(7, 23, 44, 0.78);
+  backdrop-filter: blur(6px);
+  color: #FFE57F;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.team-info {
+  padding: 16px 18px 18px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.team-info h3 {
+  margin: 0 0 4px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--brand-navy);
+}
+
+.team-role {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  line-height: 1.35;
+}
+
+.team-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.team-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #07172C 0%, #0B2D5B 60%, #0B55A3 100%);
+  color: #FFFFFF;
+  border: 2px solid var(--brand-yellow);
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.team-back-badge {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(242, 194, 0, 0.18);
+  border: 1px solid rgba(242, 194, 0, 0.55);
+  color: #FFE57F;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.team-back h3 {
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+  color: #FFFFFF;
+}
+
+.team-back-role {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: #7DD3FC;
+  font-weight: 600;
+}
+
+.team-back-summary {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.team-resp-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.team-resp-list li {
+  margin-bottom: 6px;
+}
+
+.team-flip-back-hint {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FFE57F;
+  letter-spacing: 0.04em;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
+  .team-row.leaders, .team-row.members {
+    grid-template-columns: repeat(2, minmax(250px, 330px));
+  }
   .products-grid, .categories-grid, .industries-grid { grid-template-columns: repeat(2, 1fr); }
   .about-split, .detail-layout, .contact-grid, .qv-grid, .mv-grid, .journey-hero-grid, .calc-card, .footer-grid { grid-template-columns: 1fr; }
   .gratitude-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1903,6 +2107,8 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 @media (max-width: 560px) {
+  .team-row.leaders, .team-row.members { grid-template-columns: 1fr; }
+  .team-flip { height: 505px; }
   .products-grid, .products-grid.cols-3, .categories-grid, .industries-grid, .gratitude-grid { grid-template-columns: 1fr; }
   .hero { height: 540px; }
   .brand-logo { height: 44px; }

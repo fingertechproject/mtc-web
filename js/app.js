@@ -945,8 +945,51 @@ function addCalcToRfq() {
   openQuoteDrawer();
 }
 
+function toggleTeamFlip(el) {
+  el.classList.toggle("flipped");
+}
+
+function buildTeamFlipCard(m) {
+  return `
+    <div class="team-flip reveal" role="button" tabindex="0" aria-label="${m.name} — tap to view responsibilities"
+         onclick="toggleTeamFlip(this)"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTeamFlip(this);}">
+      <div class="team-flip-inner">
+        <!-- Front Face -->
+        <div class="team-face team-front">
+          <div class="team-photo-box" style="background:${m.photoBg};">
+            <img src="${m.image}" alt="${m.name}" loading="lazy" />
+            <span class="team-tap-hint">Tap to flip ↻</span>
+          </div>
+          <div class="team-info">
+            <h3>${m.name}</h3>
+            <span class="team-role">${m.designation}</span>
+            <span class="team-sub">${m.subline}</span>
+          </div>
+        </div>
+        <!-- Back Face -->
+        <div class="team-face team-back">
+          <div>
+            <span class="team-back-badge">Role &amp; Responsibilities</span>
+            <h3>${m.name}</h3>
+            <p class="team-back-role">${m.designation}${m.subline && m.subline.includes("ICAI") ? " • " + m.subline : ""}</p>
+            <p class="team-back-summary">${m.summary}</p>
+            <ul class="team-resp-list">
+              ${m.responsibilities.map((r) => `<li>${r}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="team-flip-back-hint">Tap card to flip back ↺</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 /* ---------- 4. ABOUT PAGE ---------- */
 function renderAbout() {
+  const row1 = MTC_TEAM.filter((m) => m.row === 1);
+  const row2 = MTC_TEAM.filter((m) => m.row === 2);
+
   appRoot.innerHTML = `
     <section class="page-banner">
       <img src="assets/images/hero_pipes_hq.jpg" alt="About Maharashtra Tube Corporation" class="page-banner-bg" />
@@ -971,6 +1014,21 @@ function renderAbout() {
         </div>
         <div class="about-media reveal">
           <img src="assets/images/about_pipes.jpg" alt="Stacked steel pipes" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Core Team (Interactive 3D Flip Cards) -->
+    <section class="section team-section" id="leadership-team">
+      <div class="container">
+        <span class="section-kicker center">The People Leading MTC</span>
+        <h2 class="section-heading center">Our Leadership &amp; Team</h2>
+        <p class="section-sub center">Tap or click any portrait card to flip and read a brief summary of their role and key responsibilities.</p>
+        <div class="team-row leaders">
+          ${row1.map(buildTeamFlipCard).join("")}
+        </div>
+        <div class="team-row members">
+          ${row2.map(buildTeamFlipCard).join("")}
         </div>
       </div>
     </section>
