@@ -964,7 +964,6 @@ function buildTeamFlipCard(m) {
           <div class="team-info">
             <h3>${m.name}</h3>
             <span class="team-role">${m.designation}</span>
-            <span class="team-sub">${m.subline}</span>
           </div>
         </div>
         <!-- Back Face -->

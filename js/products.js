@@ -882,7 +882,7 @@ const MTC_TEAM = [
     name: "Mr. Jabir Faizi",
     designation: "Business Development Executive",
     subline: "Growth & Outreach",
-    image: "assets/images/team_jabir_faizi.jpg",
+    image: "assets/images/team_khalid_khan.jpg",
     photoBg: "#FFFFFF",
     summary: "Drives market expansion, new client acquisition, and strategic outreach across industrial and infrastructure sectors nationwide.",
     responsibilities: [
@@ -898,7 +898,7 @@ const MTC_TEAM = [
     name: "Mr. Khalid Khan",
     designation: "Business Associate",
     subline: "Operations & Client Support",
-    image: "assets/images/team_khalid_khan.jpg",
+    image: "assets/images/team_jabir_faizi.jpg",
     photoBg: "#FFFFFF",
     summary: "Supports day-to-day commercial coordination, vendor liaison, and seamless execution of customer orders from enquiry to dispatch.",
     responsibilities: [
