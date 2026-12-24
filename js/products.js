@@ -916,12 +916,12 @@ const MTC_TEAM = [
     subline: "B.Com. | ICAI Membership No.: 149412",
     image: "assets/images/team_abdul_halim.jpg",
     photoBg: "#FFFFFF",
-    summary: "Dedicated Chartered Accountant advising Maharashtra Tube Corporation on financial governance, taxation, statutory compliance, and sustainable fiscal growth.",
+    summary: "Advises MTC on financial governance, taxation, compliance, and sustainable fiscal growth.",
     responsibilities: [
-      "Financial planning, budgeting, and fiscal discipline advisory",
-      "GST, direct taxation, and statutory regulatory compliance",
-      "Audit oversight, reporting accuracy, and internal controls",
-      "Strategic financial structuring for expansion initiatives"
+      "Financial planning & fiscal discipline",
+      "GST, tax & statutory compliance",
+      "Audit oversight & internal controls",
+      "Financial structuring for expansion"
     ]
   }
 ];
