@@ -95,8 +95,8 @@ button, input, select, textarea { font-family: inherit; }
 
 .loader-mark-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,14 +106,14 @@ button, input, select, textarea { font-family: inherit; }
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 3px solid transparent;
+  border: 3.5px solid transparent;
   border-top-color: var(--brand-blue);
   border-right-color: var(--brand-yellow);
   animation: loaderSpin 1.15s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
 }
 
 .loader-ring-inner {
-  inset: 10px;
+  inset: 11px;
   border-top-color: var(--brand-yellow);
   border-left-color: var(--brand-blue-dark);
   border-right-color: transparent;
@@ -121,8 +121,8 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .loader-cube {
-  width: 54px;
-  height: 54px;
+  width: 62px;
+  height: 62px;
   object-fit: contain;
   animation: loaderPulse 1.5s ease-in-out infinite;
 }
@@ -730,9 +730,9 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .portrait-frame {
-  width: 220px;
-  padding: 10px;
-  border-radius: 22px;
+  width: 176px;
+  padding: 8px;
+  border-radius: 20px;
   background: linear-gradient(145deg, rgba(242, 194, 0, 0.85), rgba(11, 111, 209, 0.65));
   box-shadow: var(--shadow-lg);
 }
@@ -1088,10 +1088,10 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .journey-portrait-card {
-  width: 280px;
+  width: 204px;
   max-width: 100%;
-  padding: 12px;
-  border-radius: 26px;
+  padding: 10px;
+  border-radius: 24px;
   background: linear-gradient(150deg, #F2C200 0%, #FFFFFF 50%, #0B6FD1 100%);
   box-shadow: var(--shadow-lg);
 }
